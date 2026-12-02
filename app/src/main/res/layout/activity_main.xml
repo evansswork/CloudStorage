@@ -3,41 +3,43 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <LinearLayout
+    <ImageView
+        android:id="@+id/ivUpload"
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:contentDescription="Gambar provinsi"
+        android:scaleType="fitCenter"
+        android:src="@drawable/google_logo" />
+
+    <EditText
+        android:id="@+id/etProvinsi"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="wrap_content"
+        android:hint="Masukkan Nama Provinsi"
+        android:inputType="textCapWords" />
 
-        <EditText
-            android:id="@+id/etProvinsi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nama provinsi"
-            android:inputType="textCapWords"
-            android:maxLength="100" />
+    <EditText
+        android:id="@+id/etIbukota"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Masukkan Nama Ibukota"
+        android:inputType="textCapWords" />
 
-        <EditText
-            android:id="@+id/etIbukota"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nama ibu kota"
-            android:inputType="textCapWords"
-            android:maxLength="100" />
+    <Button
+        android:id="@+id/btSimpan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tambah Data" />
 
-        <Button
-            android:id="@+id/btSimpan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Simpan" />
+    <ListView
+        android:id="@+id/lvData"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-        <ListView
-            android:id="@+id/lvData"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-    </LinearLayout>
 </LinearLayout>
