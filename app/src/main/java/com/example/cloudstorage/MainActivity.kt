@@ -37,6 +37,8 @@ class MainActivity : AppCompatActivity() {
 
             tambahData(db, provinsi, ibukota)
         }
+
+        readData(db)
     }
 
     fun tambahData(db: FirebaseFirestore, provinsi: String, ibukota: String) {
@@ -47,6 +49,27 @@ class MainActivity : AppCompatActivity() {
                 binding.etProvinsi.setText("")
                 binding.etIbukota.setText("")
                 Log.d("Firebase", dataBaru.provinsi + " Berhasil ditambahkan")
+                readData(db)
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+            }
+    }
+
+    fun readData(db: FirebaseFirestore) {
+        db.collection("tbProvinsi").get()
+            .addOnSuccessListener { result ->
+                dataProvinsi.clear()
+
+                for (item in result) {
+                    val itemdata = dtProvinsi(
+                        item.data["provinsi"].toString(),
+                        item.data["ibukota"].toString()
+                    )
+                    dataProvinsi.add(itemdata)
+                }
+
+                lvAdapter.notifyDataSetChanged()
             }
             .addOnFailureListener {
                 Log.d("Firebase", it.message.toString())
